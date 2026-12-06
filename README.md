@@ -19,9 +19,9 @@ It has two parts:
 
 ## Features
 
-- **Private by default.** Linking commands and the dashboard are visible only to you. Feed URLs and your email are never shared. Event details (titles, locations, descriptions) *are* shown when you use public commands like `/cal share`.
+- **Private by default.** Linking commands and the dashboard are visible only to you. Feed URLs and your email are never shared. Event details (titles, locations, descriptions) *are* shown when you use public commands like `/share`.
 - **Multiple calendars.** Link up to 10 feeds. Their events are merged and tagged by calendar.
-- **Schedule sharing.** `/cal share` posts your upcoming events in chat with Discord timestamps. Ranges: `tdy`, `tmr`, `3d`, `2w` and so on.
+- **Schedule sharing.** `/share` posts your upcoming events in chat with Discord timestamps. Ranges: `tdy`, `tmr`, `3d`, `2w` and so on.
 - **Paged views.** Schedules show one day per page, with « ‹ › » buttons and a dropdown to filter by calendar.
 - **DM reminders.** Choose exactly how early reminders arrive, from the start time up to 7 days before (`45m`, `2h`, `1d`, ...). Recurring events, exceptions and time zones are supported.
 - **Daily digest.** An optional morning summary of your day, sent at a time you choose in your time zone.
@@ -31,23 +31,27 @@ It has two parts:
 
 ## Commands
 
-| Command | Alias | Description | Visibility |
-| :--- | :--- | :--- | :--- |
-| `/calendar link <url> [name]` | `/cal link` | Connect a Google Calendar or `.ics` feed | Private |
-| `/calendar share [until]` | `/cal share` | Post your upcoming schedule (`tdy`, `tmr`, `3d`, `1w`, ...) | **Public** |
-| `/calendar daily [time] [enabled] [timezone] [test]` | `/cal daily` | Configure the daily digest | Private |
-| `/calendar view` | `/cal view` | Browse the next 7 days, one day per page, one coloured card per calendar | Private |
-| `/calendar list` | `/cal list` | List connected calendars | Private |
-| `/calendar unlink [calendar]` | `/cal unlink` | Remove one calendar, or all of them | Private |
-| `/calendar colour <calendar> <colour>` | `/cal colour` | Set a calendar's Google colour (shown in schedules, reminders and the dashboard) | Private |
-| `/calendar top <calendar>` | `/cal top` | Show a calendar's group first | Private |
-| `/calendar settings [remind_before]` | `/cal settings` | Set the reminder lead time (`45m`, `2h`, `1d`, up to 7 days) | Private |
-| `/calendar test` | `/cal test` | Send a test reminder DM | Private |
-| `/calendar guide` | `/cal guide` | Step-by-step walkthrough for finding your secret iCal address | Private |
-| `/open` | `/o` | Get a button that opens Google Calendar | Private |
-| `/dashboard` | `/dash`, `/act` | Launch the Activity dashboard | Private |
-| `/commands` | `/comms` | List every command | Private |
-| `/calendar deletedata` | `/cal deletedata` | Permanently delete everything the bot stores about you | Private |
+| Command | Description | Visibility |
+| :--- | :--- | :--- |
+| `/view` | Browse the next 7 days, one day per page, one coloured card per calendar | Private |
+| `/share [until]` | Post your upcoming schedule (`tdy`, `tmr`, `3d`, `week`, `2w`, ...) | **Public** |
+| `/link <url> [name]` | Connect a Google Calendar or `.ics` feed | Private |
+| `/guide` | Step-by-step walkthrough for finding your secret iCal address | Private |
+| `/calendars list` | List connected calendars | Private |
+| `/calendars unlink [calendar]` | Remove one calendar, or all of them | Private |
+| `/calendars colour <calendar> <colour>` | Set a calendar's Google colour (shown in schedules, reminders and the dashboard) | Private |
+| `/calendars top <calendar>` | Show a calendar's group first | Private |
+| `/daily status` | View daily digest status, delivery time and quick toggle/test buttons | Private |
+| `/daily time <time>` | Set the daily digest time (`HH:MM`, also turns it on) | Private |
+| `/daily toggle <enabled>` | Turn the daily digest on or off | Private |
+| `/daily test` | Send today's daily digest DM now | Private |
+| `/settings view` | View your reminder lead time, time zone and daily digest summary | Private |
+| `/settings reminder <before>` | Set the reminder lead time (`45m`, `2h`, `1d`, up to 7 days) | Private |
+| `/settings timezone <zone>` | Set your time zone (used by reminders, `/daily`, `/view` and `/share`) | Private |
+| `/settings test` | Send a test reminder DM | Private |
+| `/settings deletedata` | Permanently delete everything the bot stores about you | Private |
+| `/dashboard` | Launch the Activity dashboard | Private |
+| `/help` | List every command and link to Google Calendar | Private |
 
 ## Connecting a Google Calendar
 
@@ -55,7 +59,7 @@ It has two parts:
 2. Under **My calendars**, hover over the calendar, click **⋮**, then **Settings and sharing**.
 3. Scroll to **Integrate calendar**.
 4. Copy the **Secret address in iCal format**, not the public address.
-5. In Discord, run `/cal link url:<secret address> name:Primary`.
+5. In Discord, run `/link url:<secret address> name:Primary`.
 
 You can also paste the address into the dashboard: run `/dashboard` and open the Activity.
 
@@ -70,12 +74,13 @@ npm install
 cp .env.example .env   # then fill in your values
 ```
 
-`.env.example` lists every setting. The required ones are `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`. In production, also set `SESSION_SECRET` (32+ characters) and `DATABASE_URL`.
+`.env.example` lists every setting. The required ones are `DISCORD_TOKEN`, `DISCORD_CLIENT_ID` and `DISCORD_CLIENT_SECRET`. For local dev testing, optionally set `DISCORD_GUILD_ID` to register slash commands to a test server instantly instead of waiting on global propagation (leave it unset in production). In production, also set `SESSION_SECRET` (32+ characters) and `DATABASE_URL`.
 
 ```bash
 npm run dev         # development, restarts on change
 npm run build       # bundle the dashboard and type-check
 npm start           # production
+npm run deploy      # register slash commands
 npm run db:migrate  # check the database and copy local JSON data into PostgreSQL
 npm test            # run the unit tests
 ```
@@ -125,6 +130,6 @@ src/
 - Dashboard sessions are signed tokens. Discord access tokens never reach the browser.
 - API routes are rate limited, and every route checks that you own the data you're reading or changing.
 - Feed URLs are stored in your database, or in `data/` locally, which is never committed.
-- Users can delete everything stored about them with `/cal deletedata`.
+- Users can delete everything stored about them with `/settings deletedata`.
 
 See the [Privacy Policy](https://g-calbot-prod.onrender.com/privacy) and [Terms of Service](https://g-calbot-prod.onrender.com/terms).

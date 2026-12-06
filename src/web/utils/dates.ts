@@ -184,7 +184,7 @@ export function getNextEventCountdown(events: CalendarEvent[], nowMs: number): {
 
 const DURATION_UNITS: Record<string, number> = { d: 1440, h: 60, m: 1 };
 
-/** Parses "45m", "2h", "1h30m", "1d" or "90" (minutes); mirrors the bot's /cal settings parser. */
+/** Parses "45m", "2h", "1h30m", "1d" or "90" (minutes); mirrors the bot's /settings reminder parser. */
 export function parseDurationMinutes(input: string): number | null {
   const text = input.trim().toLowerCase().replace(/\s+/g, '');
   if (!text) return null;

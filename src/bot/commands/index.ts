@@ -1,13 +1,19 @@
 import {
+  AutocompleteInteraction,
   ChatInputCommandInteraction,
   RESTPostAPIApplicationCommandsJSONBody,
 } from 'discord.js';
 import { ReminderEngine } from '../../calendar/reminderEngine';
-import { calendarCommand, calCommand } from './calendar';
-import { dashboardCommand, dashCommand, actCommand } from './dashboard';
-import { openCommand, oCommand } from './open';
-import { commandsCommand, commsCommand } from './commandsList';
-import { COMMAND_CONTEXTS, INTEGRATION_TYPES } from '../const';
+import { COMMAND_CONTEXTS, COMMAND_NAMES, INTEGRATION_TYPES } from '../const';
+import { calendarsCommand } from './calendars';
+import { helpCommand } from './commandsList';
+import { dailyCommand } from './daily';
+import { dashboardCommand } from './dashboard';
+import { guideCommand } from './guide';
+import { linkCommand } from './link';
+import { settingsCommand } from './settings';
+import { shareCommand } from './share';
+import { viewCommand } from './view';
 
 export interface BotCommand {
   data: { name: string; toJSON(): RESTPostAPIApplicationCommandsJSONBody };
@@ -15,6 +21,7 @@ export interface BotCommand {
     interaction: ChatInputCommandInteraction,
     reminderEngine: ReminderEngine,
   ) => Promise<unknown>;
+  autocomplete?: (interaction: AutocompleteInteraction) => Promise<unknown>;
 }
 
 const PRIMARY_ENTRY_POINT = 4;
@@ -23,10 +30,10 @@ const ENTRY_POINT_HANDLER_DISCORD = 2;
 // Required by Discord when Activities are enabled; Discord launches the activity itself.
 const entryPointCommand: BotCommand = {
   data: {
-    name: 'launch',
+    name: COMMAND_NAMES.LAUNCH,
     toJSON: () =>
       ({
-        name: 'launch',
+        name: COMMAND_NAMES.LAUNCH,
         description: 'Launch an activity',
         type: PRIMARY_ENTRY_POINT,
         handler: ENTRY_POINT_HANDLER_DISCORD,
@@ -37,15 +44,15 @@ const entryPointCommand: BotCommand = {
 };
 
 export const allCommands: BotCommand[] = [
-  calendarCommand,
-  calCommand,
+  viewCommand,
+  shareCommand,
+  linkCommand,
+  guideCommand,
+  calendarsCommand,
+  dailyCommand,
+  settingsCommand,
   dashboardCommand,
-  dashCommand,
-  actCommand,
-  openCommand,
-  oCommand,
-  commandsCommand,
-  commsCommand,
+  helpCommand,
   entryPointCommand,
 ];
 

@@ -1,13 +1,14 @@
 export const COMMAND_NAMES = {
-  CALENDAR: 'calendar',
-  CAL: 'cal',
+  VIEW: 'view',
+  SHARE: 'share',
+  LINK: 'link',
+  GUIDE: 'guide',
+  CALENDARS: 'calendars',
+  DAILY: 'daily',
+  SETTINGS: 'settings',
   DASHBOARD: 'dashboard',
-  DASH: 'dash',
-  ACT: 'act',
-  OPEN: 'open',
-  O: 'o',
-  COMMANDS: 'commands',
-  COMMS: 'comms',
+  HELP: 'help',
+  LAUNCH: 'launch',
 } as const;
 
 export const EMBED_COLORS = {

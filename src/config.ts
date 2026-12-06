@@ -31,6 +31,7 @@ export const config = {
   trustProxyHops: parseIntEnv('TRUST_PROXY_HOPS', 1),
   storagePath: env('STORAGE_PATH') || path.resolve(process.cwd(), 'data', 'database.json'),
   databaseUrl: env('DATABASE_URL'),
+  guildId: env('DISCORD_GUILD_ID'),
   ownerUserId: env('OWNER_USER_ID'),
   isDev: process.env.NODE_ENV !== 'production',
 };
@@ -58,6 +59,9 @@ export function validateConfig(): ConfigValidationResult {
     if (protocol !== 'https:' && protocol !== 'http:') throw new Error();
   } catch {
     errors.push('PUBLIC_URL / RENDER_EXTERNAL_URL must be an absolute http(s) URL.');
+  }
+  if (config.guildId && !SNOWFLAKE_PATTERN.test(config.guildId)) {
+    errors.push('DISCORD_GUILD_ID must be a Discord server ID.');
   }
   if (config.ownerUserId && !SNOWFLAKE_PATTERN.test(config.ownerUserId)) {
     errors.push('OWNER_USER_ID must be a Discord user ID.');

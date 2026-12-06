@@ -87,7 +87,7 @@ export function useDiscordAuth(notify: Notify) {
       const params = new URLSearchParams(window.location.search);
       const frameId = params.get('frame_id');
 
-      // /dash links carry a one-time `login` code. Old links carried a reusable
+      // /dashboard links carry a one-time `login` code. Old links carried a reusable
       // `session` token, which is no longer accepted from the URL.
       const loginCode = params.get('login');
       if (loginCode || params.has('session')) {
@@ -111,7 +111,7 @@ export function useDiscordAuth(notify: Notify) {
           signedInFromLink = true;
         } catch (err) {
           notify(
-            err instanceof Error ? err.message : 'This sign-in link has expired. Run /dash in Discord again.',
+            err instanceof Error ? err.message : 'This sign-in link has expired. Run /dashboard in Discord again.',
             'error'
           );
         }
@@ -207,7 +207,7 @@ export function useDiscordAuth(notify: Notify) {
               if (signedInFromLink) {
                 // Makes a link that signs into someone else's account obvious.
                 const name = session.user.global_name || session.user.username;
-                notify(`Signed in as ${name}. Not you? Sign out and run /dash yourself.`, 'success');
+                notify(`Signed in as ${name}. Not you? Sign out and run /dashboard yourself.`, 'success');
               }
               setAuthLoading(false);
               return;
@@ -289,7 +289,7 @@ export function useDiscordAuth(notify: Notify) {
       setSessionToken(null);
       setUserId(DEMO_USER_ID);
       setIsDemo(true);
-      notify('Session expired. Run /dash again or sign in.', 'info');
+      notify('Session expired. Run /dashboard again or sign in.', 'info');
     };
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);

@@ -87,7 +87,7 @@ async function runWithConcurrency<T>(
 export class ReminderEngine {
   private client: Client;
   private cache = new Map<string, CachedEvents>();
-  // The latest wider-than-default window per user, so paging a long `/cal share` does not refetch.
+  // The latest wider-than-default window per user, so paging a long `/share` does not refetch.
   private wideCache = new Map<string, CachedEvents>();
   private inflight = new Map<string, Promise<CalendarFetchResult>>();
   private startupTimer: NodeJS.Timeout | null = null;

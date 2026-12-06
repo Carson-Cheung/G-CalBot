@@ -109,11 +109,11 @@ authRouter.post('/token', async (req: Request, res: Response) => {
   }
 });
 
-// Swaps the one-time code from a /dash link for a session token.
+// Swaps the one-time code from a /dashboard link for a session token.
 authRouter.post(['/auth/link', '/link'], (req: Request, res: Response) => {
   const user = redeemLoginCode(req.body?.code);
   if (!user) {
-    return res.status(401).json({ error: 'This sign-in link has expired or was already used. Run /dash in Discord again.' });
+    return res.status(401).json({ error: 'This sign-in link has expired or was already used. Run /dashboard in Discord again.' });
   }
   res.setHeader('Cache-Control', 'no-store');
   res.json({ sessionToken: createSessionToken(user) });

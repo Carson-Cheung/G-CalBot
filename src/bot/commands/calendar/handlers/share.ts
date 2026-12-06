@@ -26,7 +26,7 @@ export async function renderSharePage(
   refresh: boolean,
 ): Promise<PagerPayload | string> {
   const user = storage.getUser(state.ownerId);
-  if (!hasLinkedCalendar(user)) return "⚠️ You haven't linked a calendar yet! Use `/cal link` first.";
+  if (!hasLinkedCalendar(user)) return "⚠️ You haven't linked a calendar yet! Use `/link` first.";
 
   const tz = user.timezone || DEFAULT_TIMEZONE;
   const now = new Date();
@@ -71,7 +71,7 @@ export async function renderSharePage(
 
   embed.addFields({
     name: '​',
-    value: '✨ *Want this for your own calendar? Run `/cal guide` to get started.*',
+    value: '✨ *Want this for your own calendar? Run `/guide` to get started.*',
   });
 
   const payload = buildPager(embed, { ...state, page, filter }, days.length, {
@@ -89,7 +89,7 @@ export async function handleShare(
   const user = storage.getUser(interaction.user.id);
   if (!hasLinkedCalendar(user)) {
     return interaction.reply({
-      content: "⚠️ You haven't linked a calendar yet! Use `/cal link` first.",
+      content: "⚠️ You haven't linked a calendar yet! Use `/link` first.",
       flags: EPHEMERAL,
     });
   }
@@ -107,7 +107,7 @@ export async function handleShare(
     );
     return interaction.editReply(typeof result === 'string' ? { content: result } : result);
   } catch (err) {
-    console.error('Failed to load events for /cal share:', err);
+    console.error('Failed to load events for /share:', err);
     return interaction.editReply({ content: '❌ Error loading your schedule. Please try again shortly.' });
   }
 }

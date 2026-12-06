@@ -7,7 +7,7 @@ import { PagerPayload, PagerState, buildPager, clampPage } from '../../../pager'
 export const GUIDE_PAGER_KIND = 'g';
 
 // Bump after replacing a screenshot: Discord caches embed images by URL.
-const IMAGE_VERSION = 3;
+const IMAGE_VERSION = 4;
 
 interface GuideStep {
   title: string;
@@ -21,7 +21,7 @@ const STEPS: GuideStep[] = [
     body:
       "You'll copy your calendar's **secret iCal address** and give it to the bot. It takes about a minute.\n\n" +
       'The link stays private. Only the bot reads it, and no other Discord member or server admin will see it or your email.\n\n' +
-      '⚠️ Event titles, descriptions and locations can appear in reminders, and in chat if you use public commands like `/cal share`.',
+      '⚠️ Event titles, descriptions and locations can appear in reminders, and in chat if you use public commands like `/share`.',
   },
   {
     title: 'Open Google Calendar',
@@ -66,17 +66,24 @@ const STEPS: GuideStep[] = [
   {
     title: 'Link it to the bot',
     body:
-      'Back in Discord, type `/cal link`, then paste your link into the **url** box. You can add a **name** too, like `Work`.\n\n' +
+      'Back in Discord, type `/link`, then paste your link into the **url** box. You can add a **name** too, like `Work`.\n\n' +
       'The bot checks the link and shows your next few events. Only you can see its reply.',
     image: 'step-7.png',
+  },
+  {
+    title: 'Set your timezone',
+    body:
+      'Run `/settings timezone` and pick your city or region from the autocomplete list (e.g. `America/Toronto`, `New York`, `Europe/London`).\n\n' +
+      'This sets the day boundaries for `/view`, `/share`, and `/daily` morning briefings so today and tomorrow always match your clock (defaults to `America/New_York` until you set it).',
+    image: 'step-8.png',
   },
   {
     title: "You're all set",
     body:
       "You'll get a DM before each event. Try these next:\n" +
-      '• `/cal view`: see your upcoming events\n' +
-      '• `/cal settings`: change how early reminders arrive\n' +
-      '• `/cal daily`: get a morning summary of your day\n\n' +
+      '• `/view`: see your upcoming events\n' +
+      '• `/settings reminder`: change how early reminders arrive\n' +
+      '• `/daily status`: get a morning summary of your day\n\n' +
       'If your link ever leaks, reset the secret address in Google Calendar settings and link the new one.',
   },
 ];

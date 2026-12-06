@@ -5,7 +5,7 @@ import { storage } from '../../../../db/storage';
 import { EPHEMERAL } from '../../../helpers';
 
 const notFound = (name: string) =>
-  `⚠️ Could not find a calendar named \`${name}\`. Use \`/cal list\` to view your calendars.`;
+  `⚠️ Could not find a calendar named \`${name}\`. Use \`/calendars list\` to view your calendars.`;
 
 export async function handleColor(
   interaction: ChatInputCommandInteraction,

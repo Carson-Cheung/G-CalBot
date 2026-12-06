@@ -22,7 +22,7 @@ export async function handleDeleteData(interaction: ChatInputCommandInteraction)
         '├ Your linked calendars and their secret links\n' +
         '├ Your reminder, time zone and daily summary settings\n' +
         '╰ The records of which reminders were already sent\n\n' +
-        "Reminders stop right away. This can't be undone, but you can start fresh any time with `/cal link`.",
+        "Reminders stop right away. This can't be undone, but you can start fresh any time with `/link`.",
     );
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(

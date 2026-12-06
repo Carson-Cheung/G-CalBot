@@ -18,6 +18,10 @@ import {
   DELETE_DATA_PREFIX,
   handleDeleteDataButton,
 } from './commands/calendar/handlers/deleteData';
+import {
+  DAILY_BUTTON_PREFIX,
+  handleDailyButton,
+} from './commands/calendar/handlers/daily';
 
 function describeCommand(interaction: ChatInputCommandInteraction): string {
   const parts = [
@@ -30,7 +34,7 @@ function describeCommand(interaction: ChatInputCommandInteraction): string {
 }
 
 export function formatBotActivity(userCount: number): string {
-  return `/comms | 📅 ${userCount} ${userCount === 1 ? 'user' : 'users'}`;
+  return `/help | 📅 ${userCount} ${userCount === 1 ? 'user' : 'users'}`;
 }
 
 export function createBot() {
@@ -86,13 +90,42 @@ export function createBot() {
   });
 
   client.on(Events.InteractionCreate, async (interaction) => {
+    if (interaction.isAutocomplete()) {
+      const command = commandsMap.get(interaction.commandName);
+      if (!command?.autocomplete) return;
+      try {
+        await command.autocomplete(interaction);
+      } catch (err) {
+        console.error('Error handling autocomplete:', err);
+        if (!interaction.responded) {
+          await interaction.respond([]).catch(() => {});
+        }
+      }
+      return;
+    }
+
     if (interaction.isButton() && interaction.customId.startsWith(DELETE_DATA_PREFIX)) {
       try {
         await handleDeleteDataButton(interaction, reminderEngine);
       } catch (err) {
         console.error('Error handling data deletion:', err);
         const notice = {
-          content: '❌ Something went wrong. Please run `/cal deletedata` again.',
+          content: '❌ Something went wrong. Please run `/settings deletedata` again.',
+          flags: EPHEMERAL,
+        } as const;
+        const answered = interaction.replied || interaction.deferred;
+        await (answered ? interaction.followUp(notice) : interaction.reply(notice)).catch(() => {});
+      }
+      return;
+    }
+
+    if (interaction.isButton() && interaction.customId.startsWith(DAILY_BUTTON_PREFIX)) {
+      try {
+        await handleDailyButton(interaction, reminderEngine);
+      } catch (err) {
+        console.error('Error handling daily briefing button:', err);
+        const notice = {
+          content: '❌ Something went wrong. Please run `/daily status` again.',
           flags: EPHEMERAL,
         } as const;
         const answered = interaction.replied || interaction.deferred;
@@ -119,7 +152,7 @@ export function createBot() {
     if (!command?.execute) {
       console.warn(`Unrecognized command received: ${interaction.commandName}`);
       activityLogger.log('warn', '⚠️', `Unrecognized command received: ${description}`);
-      await replyError(interaction, 'That command is no longer available. Run `/comms` to see the current list.');
+      await replyError(interaction, 'That command is no longer available. Run `/help` to see the current list.');
       return;
     }
 

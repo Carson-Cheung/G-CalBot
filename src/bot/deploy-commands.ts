@@ -15,18 +15,38 @@ export async function deployCommands(): Promise<void> {
   try {
     console.log('Registering application slash commands...');
     const rest = new REST({ version: '10' }).setToken(config.discordToken);
-    const commands = allCommands.map((cmd) => cmd.data.toJSON());
+    const allJson = allCommands.map((cmd) => cmd.data.toJSON());
 
-    await rest.put(Routes.applicationCommands(config.clientId), {
-      body: commands,
-    });
+    if (config.guildId) {
+      // Discord rejects PRIMARY_ENTRY_POINT (type 4) on guild routes.
+      const guildCommands = allJson.filter(
+        (cmd) => Number(cmd.type) !== 4 && cmd.name !== 'launch',
+      );
+      await rest.put(
+        Routes.applicationGuildCommands(config.clientId, config.guildId),
+        { body: guildCommands },
+      );
 
-    console.log('✅ Application slash commands registered successfully!');
-    activityLogger.log(
-      'system',
-      '✅',
-      'Application slash commands registered successfully!'
-    );
+      console.log(
+        `✅ Registered ${guildCommands.length} guild-scoped slash command(s) for server ${config.guildId}!`,
+      );
+      activityLogger.log(
+        'system',
+        '✅',
+        `Guild-scoped slash commands registered (${guildCommands.length} commands)`,
+      );
+    } else {
+      await rest.put(Routes.applicationCommands(config.clientId), {
+        body: allJson,
+      });
+
+      console.log('✅ Application slash commands registered successfully!');
+      activityLogger.log(
+        'system',
+        '✅',
+        'Application slash commands registered successfully!',
+      );
+    }
   } catch (err) {
     console.error('Failed to register slash commands:', err);
     activityLogger.log(

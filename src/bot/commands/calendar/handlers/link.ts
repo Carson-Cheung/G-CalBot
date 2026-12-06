@@ -29,7 +29,7 @@ export async function handleLink(
     });
   }
 
-  const limitMessage = `❌ You can link up to ${MAX_CALENDARS_PER_USER} calendars. Use \`/cal unlink\` to remove one first.`;
+  const limitMessage = `❌ You can link up to ${MAX_CALENDARS_PER_USER} calendars. Use \`/calendars unlink\` to remove one first.`;
   if (storage.isAtCalendarLimit(userId, cleanUrl)) {
     return interaction.editReply({ content: limitMessage });
   }
@@ -46,7 +46,7 @@ export async function handleLink(
       customName,
     );
 
-    // Checked again because another /cal link may have finished while this feed was downloading.
+    // Checked again because another /link may have finished while this feed was downloading.
     if (storage.isAtCalendarLimit(userId, cleanUrl)) {
       return interaction.editReply({ content: limitMessage });
     }
@@ -70,7 +70,7 @@ export async function handleLink(
           (user.reminderMinutes === 0
             ? 'Reminders will be sent when each event **starts**.\n\n'
             : `Reminders will be sent **${formatDurationMinutes(user.reminderMinutes)}** before each event.\n\n`) +
-          '⚠️ *Disclaimer: Data in calendar entries (event titles, descriptions, and locations) can be visible in Discord—please keep this in mind when using public commands like `/cal share`.*',
+          '⚠️ *Disclaimer: Data in calendar entries (event titles, descriptions, and locations) can be visible in Discord—please keep this in mind when using public commands like `/share`.*',
       );
 
     if (events.length > 0) {
@@ -94,7 +94,7 @@ export async function handleLink(
       .split(rawUrl)
       .join('[link]');
     return interaction.editReply({
-      content: `❌ Could not connect calendar: ${truncate(safeMessage, 500)}\n\nPlease check the link or use \`/cal guide\` for assistance.`,
+      content: `❌ Could not connect calendar: ${truncate(safeMessage, 500)}\n\nPlease check the link or use \`/guide\` for assistance.`,
     });
   }
 }

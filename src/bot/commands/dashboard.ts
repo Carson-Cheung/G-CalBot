@@ -16,13 +16,14 @@ import {
 import { EPHEMERAL } from '../helpers';
 import { createLoginCode, LOGIN_LINK_TTL_MS } from '../../utils/loginLinks';
 
-function buildDashboardCommand(name: string) {
-  return new SlashCommandBuilder()
-    .setName(name)
+export const dashboardCommand = {
+  data: new SlashCommandBuilder()
+    .setName(COMMAND_NAMES.DASHBOARD)
     .setDescription('Open the interactive Google Calendar Activity dashboard')
     .setIntegrationTypes(INTEGRATION_TYPES)
-    .setContexts(COMMAND_CONTEXTS);
-}
+    .setContexts(COMMAND_CONTEXTS),
+  execute: executeDashboard,
+};
 
 async function executeDashboard(interaction: ChatInputCommandInteraction) {
   if (!config.clientId) {
@@ -80,17 +81,4 @@ async function executeDashboard(interaction: ChatInputCommandInteraction) {
   });
 }
 
-export const dashboardCommand = {
-  data: buildDashboardCommand(COMMAND_NAMES.DASHBOARD),
-  execute: executeDashboard,
-};
 
-export const dashCommand = {
-  data: buildDashboardCommand(COMMAND_NAMES.DASH),
-  execute: executeDashboard,
-};
-
-export const actCommand = {
-  data: buildDashboardCommand(COMMAND_NAMES.ACT),
-  execute: executeDashboard,
-};

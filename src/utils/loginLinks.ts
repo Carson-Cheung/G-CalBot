@@ -26,7 +26,7 @@ function sweep(now: number): void {
 }
 
 /**
- * Issues a short-lived, single-use code for the /dash web link. The URL then
+ * Issues a short-lived, single-use code for the /dashboard web link. The URL then
  * never carries a reusable session token, and a leaked or forwarded link stops
  * working once it is used or expires.
  */

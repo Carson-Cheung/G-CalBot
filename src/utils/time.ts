@@ -155,7 +155,7 @@ function clampInt(raw: string, min: number, max: number): number {
 }
 
 /**
- * Extracts and parses the `/cal share` `until` parameter into windowEnd, rangeDescription, and windowDays.
+ * Extracts and parses the `/share` `until` parameter into windowEnd, rangeDescription, and windowDays.
  */
 export function parseShareWindow(
   untilInput: string,

@@ -43,7 +43,7 @@ export function CalendarsTab({
               <p className="banner-desc">
                 {isInsideDiscord
                   ? 'You are currently viewing sample demo feeds. Click "Sign In with Discord" to connect your personal Google Calendar and configure alerts!'
-                  : 'You are previewing sample calendar feeds. To connect your personal Google Calendar and configure Discord alerts, launch this app via /dash or /act inside Discord!'}
+                  : 'You are previewing sample calendar feeds. To connect your personal Google Calendar and configure Discord alerts, launch this app via /dashboard inside Discord!'}
               </p>
             </div>
           </div>

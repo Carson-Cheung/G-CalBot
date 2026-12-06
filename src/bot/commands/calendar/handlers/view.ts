@@ -16,7 +16,7 @@ import {
 
 export const VIEW_PAGER_KIND = 'v';
 
-const NOT_LINKED = '⚠️ You have not linked a calendar yet. Use `/cal link` or `/cal guide` to get started!';
+const NOT_LINKED = '⚠️ You have not linked a calendar yet. Use `/link` or `/guide` to get started!';
 
 export async function renderViewPage(
   state: PagerState,
@@ -74,7 +74,7 @@ export async function handleView(
     );
     return interaction.editReply(typeof result === 'string' ? { content: result } : result);
   } catch (err) {
-    console.error('Failed to load events for /cal view:', err);
+    console.error('Failed to load events for /view:', err);
     return interaction.editReply({ content: '❌ Error loading events. Please try again shortly.' });
   }
 }

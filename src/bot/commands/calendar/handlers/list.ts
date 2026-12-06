@@ -11,7 +11,7 @@ export async function handleList(interaction: ChatInputCommandInteraction) {
   if (!user || user.calendars.length === 0) {
     return interaction.reply({
       content:
-        'ℹ️ You do not currently have any calendars linked. Use `/cal link` to add one!',
+        'ℹ️ You do not currently have any calendars linked. Use `/link` to add one!',
       flags: EPHEMERAL,
     });
   }
@@ -23,7 +23,7 @@ export async function handleList(interaction: ChatInputCommandInteraction) {
       `You have **${user.calendars.length} calendar(s)** connected:`,
     )
     .setFooter({
-      text: 'Colours: /cal colour • Order: /cal top • Remove: /cal unlink calendar:<name>',
+      text: 'Colours: /calendars colour • Order: /calendars top • Remove: /calendars unlink',
     });
 
   user.calendars.slice(0, MAX_EMBED_FIELDS).forEach((cal, i) => {

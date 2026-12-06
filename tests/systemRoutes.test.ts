@@ -109,8 +109,8 @@ describe('GET /api/logs', () => {
 
 describe('formatBotActivity', () => {
   it('formats singular and plural user counts', () => {
-    expect(formatBotActivity(0)).toBe('/comms | 📅 0 users');
-    expect(formatBotActivity(1)).toBe('/comms | 📅 1 user');
-    expect(formatBotActivity(12)).toBe('/comms | 📅 12 users');
+    expect(formatBotActivity(0)).toBe('/help | 📅 0 users');
+    expect(formatBotActivity(1)).toBe('/help | 📅 1 user');
+    expect(formatBotActivity(12)).toBe('/help | 📅 12 users');
   });
 });

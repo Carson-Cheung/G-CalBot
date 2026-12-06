@@ -49,13 +49,13 @@ export function authorizeUser({ allowDemo }: { allowDemo: boolean }) {
     const { userId, session, unauthorized } = resolveAuthorizedUserId(req);
     if (unauthorized) {
       return res.status(401).json({
-        error: 'Unauthorized: Please sign in through Discord or run /dash in Discord to access your personal calendar.',
+        error: 'Unauthorized: Please sign in through Discord or run /dashboard in Discord to access your personal calendar.',
       });
     }
     const isDemo = userId === DEMO_USER_ID;
     if (isDemo && !allowDemo) {
       return res.status(403).json({
-        error: 'Demo mode is read-only. Run /dash in Discord or launch the Activity to manage your own calendar!',
+        error: 'Demo mode is read-only. Run /dashboard in Discord or launch the Activity to manage your own calendar!',
       });
     }
     const auth: AuthorizedLocals = { userId, session, isDemo };

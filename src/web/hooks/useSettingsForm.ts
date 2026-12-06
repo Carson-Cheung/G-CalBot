@@ -17,7 +17,7 @@ export function useSettingsForm(
   const [saving, setSaving] = useState(false);
 
   // The form is refilled only when the saved settings themselves change, so a background
-  // refresh keeps unsaved edits while a change made elsewhere (e.g. /cal settings) still shows.
+  // refresh keeps unsaved edits while a change made elsewhere (e.g. /settings reminder) still shows.
   const seeded = useRef<string | null>(null);
 
   useEffect(() => {

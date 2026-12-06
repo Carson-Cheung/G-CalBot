@@ -34,7 +34,7 @@ export async function handleUnlink(
   return interaction.reply({
     content: removed
       ? `✅ Calendar **${calendarTarget}** has been removed.`
-      : `⚠️ Could not find a calendar named \`${calendarTarget}\`. Use \`/cal list\` to view your calendars.`,
+      : `⚠️ Could not find a calendar named \`${calendarTarget}\`. Use \`/calendars list\` to view your calendars.`,
     flags: EPHEMERAL,
   });
 }
