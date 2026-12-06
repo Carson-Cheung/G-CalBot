@@ -96,11 +96,25 @@ async function bootstrap() {
 
   if (config.discordToken) {
     void probeDiscordApi();
+    const loginStartedAt = Date.now();
+    let loginWarned = false;
     const loginWatchdog = setTimeout(() => {
-      console.warn('⚠️ Discord login still pending after 30s; the gateway may be unreachable from this host.');
+      loginWarned = true;
+      console.warn(
+        '⚠️ Discord login still pending after 30s; still waiting on the gateway (will log when connected)...'
+      );
     }, 30_000);
+    loginWatchdog.unref();
     try {
       await client.login(config.discordToken);
+      const elapsedSec = ((Date.now() - loginStartedAt) / 1000).toFixed(1);
+      const botTag = client.user?.tag || 'Discord bot';
+      if (loginWarned) {
+        console.log(`✅ Discord login recovered after ${elapsedSec}s — now logged in as ${botTag}!`);
+        activityLogger.log('system', '✅', `Discord login recovered after ${elapsedSec}s (${botTag})`);
+      } else {
+        console.log(`✅ Discord login completed in ${elapsedSec}s (${botTag}).`);
+      }
     } catch (err) {
       console.error('❌ Failed to log into Discord with provided token:', err);
       activityLogger.log('warn', '⚠️', 'Failed to log into Discord with provided token');

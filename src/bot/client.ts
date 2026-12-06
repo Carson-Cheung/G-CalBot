@@ -67,6 +67,9 @@ export function createBot() {
   client.on(Events.ShardDisconnect, (event, id) =>
     console.warn(`Discord shard ${id} disconnected (code ${event.code})`),
   );
+  client.on(Events.ShardResume, (id, replayed) =>
+    console.log(`✅ Discord shard ${id} reconnected (replayed ${replayed} events)`),
+  );
   client.rest.on('rateLimited', (info) =>
     console.warn(`Discord REST rate limited: ${info.method} ${info.route}, retry in ${info.timeToReset}ms`),
   );
